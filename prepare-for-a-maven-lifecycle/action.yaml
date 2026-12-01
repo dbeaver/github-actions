@@ -23,6 +23,7 @@ runs:
     - uses: actions/checkout@v4
       with:
         path: ${{ env.CHECKOUT_PATH || '.' }}
+        lfs: true
 
     - uses: dbeaver/github-actions/clone-repositories@devel
       if: ${{ inputs.project-deps != null }}

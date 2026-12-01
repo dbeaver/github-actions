@@ -46,6 +46,7 @@ runs:
           !f() { if [ "$1" = get ]; then printf '%s\n' 'username=x-access-token' "password=$GH_TOKEN"; fi; }; f
       run: |
         set -eo pipefail
+        git lfs install --skip-repo
 
         # Walk the dependency graph breadth-first. Clone each level in parallel,
         # then read its project.deps files to discover the next level.
